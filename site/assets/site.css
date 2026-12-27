@@ -1,0 +1,62 @@
+/* FakeFix. Plain CSS, same look as ThreatClock with larger text. */
+@font-face{font-family:"Barlow Semi Condensed";font-weight:400;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-700-normal.woff2) format("woff2")}
+
+:root{color-scheme:light;--bg:#e2e8f0;--card:#fff;--ink:#0f172a;--dim:#475569;--line:#cbd5e1;--go:#15803d;--goink:#fff;--bad:#dc2626;--badink:#fff;--hi:#b45309;--hiink:#fff;--slate:#33415c}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f172a;--card:#1a2540;--ink:#f1f5f9;--dim:#a9b6ca;--line:#33415c;--go:#22c55e;--goink:#0f172a;--bad:#f87171;--badink:#0f172a;--hi:#fbbf24;--hiink:#0f172a}}
+
+*{box-sizing:border-box;min-width:0}
+/* 125% is 20px in a browser with normal settings. Everything else is sized from it. */
+html{font-size:125%;-webkit-text-size-adjust:100%;text-size-adjust:100%}html.big{font-size:150%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 "Barlow Semi Condensed",system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden;overflow-x:clip;overflow-wrap:break-word}
+header,main,footer{max-width:1000px;margin:auto;padding-left:16px;padding-right:16px}
+h1,h2,h3,p,ol,ul{margin:0}h1,h2,h3{line-height:1.15}h1{font-size:clamp(1.65rem,6vw,2.3rem)}h2{font-size:1.4rem}h3{font-size:1.15rem}
+main{outline:0}h1,h2,.res{outline:0}
+a{color:inherit}[hidden]{display:none!important}
+button{font:inherit;font-weight:600;line-height:1.25;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:8px;min-height:54px;padding:8px 16px;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pri{background:var(--go);color:var(--goink);border-color:var(--go)}.red{border-color:var(--bad);color:var(--bad)}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--card);color:var(--ink);padding:12px 16px;z-index:1}.skip:focus{left:16px;top:16px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-top:14px;padding-bottom:14px}
+header p{color:var(--dim);flex:1 1 220px}
+#home{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;font-size:1.5rem;font-weight:700}
+#home svg{width:40px;height:40px;flex:none}.ring{fill:none;stroke:var(--go);stroke-width:4;stroke-linejoin:round}.tick{fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round}
+
+.card{background:var(--card);border-radius:14px;padding:20px;margin-bottom:16px}
+.card>p,.card>h2+*{margin-top:8px}.hero{padding:28px 20px}.hero p{margin:12px 0 20px;max-width:36em}.hero .pri{font-size:1.15rem}
+.sec{margin:32px 0 16px}.grp{margin-top:26px}.dim{color:var(--dim)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;margin-top:12px}
+.list button{display:flex;gap:14px;align-items:center;text-align:left;padding:12px;border-radius:14px}
+.list svg{width:58px;height:58px;flex:none}.list small{display:block;font-size:1rem;font-weight:400;color:var(--dim)}.list .done{color:var(--go);font-weight:600}
+.list svg{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.list .p{fill:var(--bg)}.list .h{fill:var(--hi)}.list .k{fill:var(--slate)}.list .w{stroke:#f1f5f9}.list .g{stroke:var(--go)}.list .gf{fill:var(--go)}.list .r{stroke:var(--bad)}
+.keys,.take{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;list-style:none;padding:0}
+.keys b,.take b{display:block;font-weight:700;font-size:1.1rem}.keys b{margin-top:8px}
+kbd{display:inline-block;font:700 1.05rem "Barlow Semi Condensed",system-ui,sans-serif;background:var(--bg);border:2px solid var(--ink);border-bottom-width:6px;border-radius:9px;padding:4px 12px}
+.act{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:16px 0 24px}
+
+/* One lesson */
+.les{padding-top:8px}.les>.dim{margin-bottom:4px}.story{margin:6px 0 14px}
+.pc{border:3px solid var(--ink);border-radius:14px;overflow:hidden;margin:14px 0 20px;background:var(--card)}
+.tag{background:var(--hi);color:var(--hiink);text-align:center;font-weight:700;padding:4px 8px}
+.barr{display:flex;align-items:center;gap:10px;background:var(--line);padding:6px;border-bottom:3px solid var(--ink)}
+.adr{flex:1;background:var(--card);border-radius:8px;padding:6px 10px;overflow-wrap:anywhere}
+.x{flex:none;width:54px;padding:0;background:var(--bad);border-color:var(--bad);color:var(--badink);font-size:1.3rem}
+.scr{padding:22px 16px;text-align:center}.scr h3{font-size:1.3rem;margin-bottom:8px}
+.scr ol{display:table;text-align:left;margin:10px auto 16px;padding-left:1.4em}
+.scr.blue{background:var(--slate);color:#f1f5f9}.scr.scrambled h3{font-family:monospace;letter-spacing:.08em;color:var(--dim);overflow-wrap:anywhere}
+.res{border-radius:14px;padding:18px;margin:16px 0 24px;scroll-margin-top:12px}.good{background:var(--go);color:var(--goink)}.bad{background:var(--bad);color:var(--badink)}
+.sto{list-style:none;padding:0;display:grid;gap:12px;margin:12px 0 22px;counter-reset:s}
+.sto li{counter-increment:s;display:flex;gap:14px}.sto li::before{content:counter(s);flex:none;width:2em;height:2em;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-bottom:16px}.pair .card{margin:0}
+.feel h3{color:var(--hi)}.clue h3{color:var(--go)}
+.ask{font-size:1.2rem;margin-top:14px}
+.keep{border:3px solid var(--ink);max-width:620px;margin-top:16px}.keep ol{padding-left:1.3em}.keep li{margin-top:6px}
+footer{color:var(--dim);padding-top:12px;padding-bottom:32px}footer p{max-width:75ch;margin-bottom:8px}
+.card>.keys{margin-top:18px}
+@media(max-width:600px){header p{flex-basis:100%}header>button:not(#home){flex:1}}
